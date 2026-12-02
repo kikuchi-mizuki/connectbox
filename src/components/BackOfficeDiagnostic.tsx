@@ -112,10 +112,13 @@ function trackDiagnosticComplete(primary: PillarId, leadSource: string) {
 
 type Props = {
   leadSource?: string;
+  /** 広告LPなど、トライアル開始ではなく資料・案内受け取りを主CVにする */
+  softGuide?: boolean;
 };
 
 export default function BackOfficeDiagnostic({
   leadSource = "back_office_diagnostic",
+  softGuide = false,
 }: Props) {
   const [step, setStep] = useState<Step>("quiz");
   const [index, setIndex] = useState(0);
@@ -208,10 +211,14 @@ export default function BackOfficeDiagnostic({
             Accept: "application/json",
           },
           body: JSON.stringify({
-            _subject: "【Connect Box】無料簡易診断リード",
+            _subject: softGuide
+              ? "【Connect Box】広告LP・診断後の資料ご案内"
+              : "【Connect Box】無料簡易診断リード",
             _template: "table",
             _captcha: "false",
-            種別: "無料簡易診断",
+            種別: softGuide
+              ? "広告LP・診断後の資料ご案内"
+              : "無料簡易診断",
             優先強化ポイント: result.title,
             診断結果: result.headline,
             トライアル推奨: result.trialFocus,
@@ -261,20 +268,30 @@ export default function BackOfficeDiagnostic({
           ))}
         </ul>
         <p className="bo-diag__trial">
-          2週間無料なら、まず「{result.trialFocus}」から動かし、アポ・再商談の数字で振り返れます。
+          {softGuide
+            ? `まずは「${result.trialFocus}」から整えると、アポ・再商談の数字が動きやすくなります。`
+            : `2週間無料なら、まず「${result.trialFocus}」から動かし、アポ・再商談の数字で振り返れます。`}
         </p>
 
         <div className="bo-diag__lead">
-          <h4>この結果をもとに、無料トライアルのご案内を送ります</h4>
+          <h4>
+            {softGuide
+              ? "この結果をもとに、資料とご案内をお送りします"
+              : "この結果をもとに、無料トライアルのご案内を送ります"}
+          </h4>
           <p>
-            画面の診断結果はすでに表示済みです。会社名とメールを送ると、内容に合わせた無料トライアルの案内をメールでお送りします。
+            {softGuide
+              ? "画面の診断結果はすでに表示済みです。会社名とメールを送ると、会社概要・進め方・料金目安など詳細をご案内します。"
+              : "画面の診断結果はすでに表示済みです。会社名とメールを送ると、内容に合わせた無料トライアルの案内をメールでお送りします。"}
           </p>
 
           {formStatus === "success" ? (
             <div className="cb-lead-form cb-lead-form--done" role="status">
               <p className="cb-lead-form__done-title">受け付けました</p>
               <p className="cb-lead-form__done-body">
-                診断結果を踏まえて、ご案内します。お急ぎの方は上のLINE・日程調整もご利用ください。
+                {softGuide
+                  ? "診断結果を踏まえて、資料とご案内をお送りします。"
+                  : "診断結果を踏まえて、ご案内します。お急ぎの方は上のLINE・日程調整もご利用ください。"}
               </p>
             </div>
           ) : (
@@ -329,7 +346,9 @@ export default function BackOfficeDiagnostic({
                 </label>
               </div>
               <p className="cb-lead-form__note">
-                ご連絡は、診断結果に合わせた無料トライアルのご案内にのみ使います。
+                {softGuide
+                  ? "ご連絡は、診断結果に合わせた資料・ご案内にのみ使います。"
+                  : "ご連絡は、診断結果に合わせた無料トライアルのご案内にのみ使います。"}
               </p>
               {formStatus === "error" ? (
                 <p className="cb-lead-form__error" role="alert">
@@ -343,7 +362,9 @@ export default function BackOfficeDiagnostic({
               >
                 {formStatus === "submitting"
                   ? "送信中…"
-                  : "メールで無料トライアル案内を受け取る"}
+                  : softGuide
+                    ? "資料とご案内を受け取る"
+                    : "メールで無料トライアル案内を受け取る"}
               </button>
             </form>
           )}
@@ -351,7 +372,7 @@ export default function BackOfficeDiagnostic({
 
         <div className="bo-diag__actions">
           <a className="btn btn--primary" href="#final-cta">
-            無料トライアルを相談する
+            {softGuide ? "資料請求・お問い合わせへ" : "無料トライアルを相談する"}
           </a>
           <button
             type="button"

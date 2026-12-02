@@ -12,7 +12,7 @@ export default function LpLayout() {
   const isAdsLp = pathname.startsWith("/connect-box/ads/");
   const ctaLabel =
     isAdsLp && slug === "back-office"
-      ? "2週間無料で試す"
+      ? "資料とご案内を受け取る"
       : "相談方法を見る";
 
   useEffect(() => {
@@ -55,13 +55,23 @@ export default function LpLayout() {
     >
       <header className="lp-header">
         <div className="lp-header__inner">
-          <Link className="lp-header__home" to="/">
-            <img src="/tconnect-logo.png?v=11" alt="" width={40} height={40} />
-            <span>
-              <small>{COMPANY_NAME}</small>
-              <strong>{service?.name ?? "案内"}</strong>
-            </span>
-          </Link>
+          {isAdsLp ? (
+            <a className="lp-header__home" href="#page-hero">
+              <img src="/tconnect-logo.png?v=11" alt="" width={40} height={40} />
+              <span>
+                <small>{COMPANY_NAME}</small>
+                <strong>{service?.name ?? "案内"}</strong>
+              </span>
+            </a>
+          ) : (
+            <Link className="lp-header__home" to="/">
+              <img src="/tconnect-logo.png?v=11" alt="" width={40} height={40} />
+              <span>
+                <small>{COMPANY_NAME}</small>
+                <strong>{service?.name ?? "案内"}</strong>
+              </span>
+            </Link>
+          )}
           <div className="lp-header__actions">
             {!isAdsLp ? (
               <Link className="lp-header__back" to="/connect-box">
@@ -96,8 +106,18 @@ export default function LpLayout() {
 
       <footer className="lp-footer">
         <div className="lp-footer__inner">
-          <Link to="/">{COMPANY_NAME}（サービスサイト）</Link>
-          <Link to="/company">会社情報</Link>
+          {isAdsLp ? (
+            <>
+              <a href="#final-cta">資料・ご案内</a>
+              <a href="#diagnostic">簡易診断</a>
+              <Link to="/company">会社情報</Link>
+            </>
+          ) : (
+            <>
+              <Link to="/">{COMPANY_NAME}（サービスサイト）</Link>
+              <Link to="/company">会社情報</Link>
+            </>
+          )}
           <span>{COMPANY_NAME}</span>
         </div>
       </footer>

@@ -20,6 +20,16 @@ type Props = {
   leadSource?: string;
   ctaPosition?: string;
   className?: string;
+  /** 送信ボタン文言（未指定時は mode の既定） */
+  buttonLabel?: string;
+  /** フォーム下の注記 */
+  note?: string;
+  /** 送信成功後の本文 */
+  successBody?: string;
+  /** メール件名／種別に使う短いラベル */
+  mailKind?: string;
+  /** inquiry 送信成功時にも資料PDFをダウンロードする */
+  alsoDownloadMaterial?: boolean;
 };
 
 function triggerDownload() {
@@ -37,11 +47,32 @@ export default function ConnectBoxLeadForm({
   leadSource,
   ctaPosition,
   className,
+  buttonLabel,
+  note,
+  successBody,
+  mailKind,
+  alsoDownloadMaterial = false,
 }: Props) {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const isMaterial = mode === "material";
   const phoneRequired = isMaterial;
+  const kindLabel =
+    mailKind ??
+    (isMaterial ? "サービス資料ダウンロード" : "無料トライアル・お問い合わせ");
+  const submitLabel =
+    buttonLabel ??
+    (isMaterial ? "送信して資料をダウンロード" : "無料トライアルを申し込む");
+  const formNote =
+    note ??
+    (isMaterial
+      ? "ご入力内容は資料送付とご案内の目的でのみ利用します。送信後すぐにサービス資料（PDF）をダウンロードできます。"
+      : "ご入力内容はご相談への対応にのみ使用します。2週間の無料トライアルについても、こちらからご案内できます。");
+  const doneBody =
+    successBody ??
+    (isMaterial
+      ? null
+      : "内容を確認のうえ、ご連絡します。お急ぎの方はLINEか日程調整もご利用ください。");
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -81,14 +112,10 @@ export default function ConnectBoxLeadForm({
             Accept: "application/json",
           },
           body: JSON.stringify({
-            _subject: isMaterial
-              ? "【Connect Box】サービス資料ダウンロード"
-              : "【Connect Box】無料トライアル・お問い合わせ",
+            _subject: `【Connect Box】${kindLabel}`,
             _template: "table",
             _captcha: "false",
-            種別: isMaterial
-              ? "サービス資料ダウンロード"
-              : "無料トライアル・お問い合わせ",
+            種別: kindLabel,
             会社名: company,
             お名前: name,
             メールアドレス: email,
@@ -119,6 +146,10 @@ export default function ConnectBoxLeadForm({
         triggerDownload();
       } else {
         trackCbInquirySubmit(leadParams);
+        if (alsoDownloadMaterial) {
+          trackCbMaterialDownload(leadParams);
+          triggerDownload();
+        }
       }
       setStatus("success");
       form.reset();
@@ -139,10 +170,11 @@ export default function ConnectBoxLeadForm({
         role="status"
       >
         <p className="cb-lead-form__done-title">送信しました</p>
-        {isMaterial ? (
+        {isMaterial || alsoDownloadMaterial ? (
           <>
             <p className="cb-lead-form__done-body">
-              資料のダウンロードを開始します。始まらない場合は下のボタンから保存してください。
+              {doneBody ??
+                "資料のダウンロードを開始します。始まらない場合は下のボタンから保存してください。"}
             </p>
             <a
               className="btn btn--primary"
@@ -153,9 +185,7 @@ export default function ConnectBoxLeadForm({
             </a>
           </>
         ) : (
-          <p className="cb-lead-form__done-body">
-            内容を確認のうえ、ご連絡します。お急ぎの方はLINEか日程調整もご利用ください。
-          </p>
+          <p className="cb-lead-form__done-body">{doneBody}</p>
         )}
       </div>
     );
@@ -236,11 +266,7 @@ export default function ConnectBoxLeadForm({
         </label>
       ) : null}
 
-      <p className="cb-lead-form__note">
-        {isMaterial
-          ? "ご入力内容は資料送付とご案内の目的でのみ利用します。送信後すぐにサービス資料（PDF）をダウンロードできます。"
-          : "ご入力内容はご相談への対応にのみ使用します。2週間の無料トライアルについても、こちらからご案内できます。"}
-      </p>
+      <p className="cb-lead-form__note">{formNote}</p>
       {status === "error" ? (
         <p className="cb-lead-form__error" role="alert">
           {errorMessage}
@@ -251,11 +277,7 @@ export default function ConnectBoxLeadForm({
         type="submit"
         disabled={status === "submitting"}
       >
-        {status === "submitting"
-          ? "送信中…"
-          : isMaterial
-            ? "送信して資料をダウンロード"
-            : "無料トライアルを申し込む"}
+        {status === "submitting" ? "送信中…" : submitLabel}
       </button>
     </form>
   );

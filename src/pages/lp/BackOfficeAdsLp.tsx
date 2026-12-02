@@ -20,7 +20,7 @@ const PAGE_PATH = "/connect-box/ads/back-office";
 const PAGE_TITLE =
   "オンライン秘書・事務代行｜月8万円から・2週間無料｜Connect Box";
 const PAGE_DESCRIPTION =
-  "オンライン秘書・事務代行を比較中の方向け。アポ・返信・追客まで対応。人材業界10年が人選し、顔合わせ後に開始。まずは2週間無料、続くなら月8万円から。";
+  "オンライン秘書・事務代行を比較中の方向け。アポ・返信・追客まで対応。人材業界10年が人選し、顔合わせ後に開始。まずは資料とご案内、続くなら月8万円から。";
 
 function getBackOfficeServiceJsonLd() {
   return {
@@ -281,8 +281,8 @@ export default function BackOfficeAdsLp() {
             <p className="bo-hero__lead">
               アポ・返信・追客が止まると、売れる時間が消えます。人材業界10年が人選し、顔合わせしてから開始。
               <br />
-              <strong>まずは2週間無料。</strong>
-              合うかは、数字を見てから判断できます。
+              <strong>まずは資料とご案内だけ。</strong>
+              合うかどうかは、そのあとで判断できます。
             </p>
             <ul className="bo-hero__points">
               <li>担当者と顔合わせ</li>
@@ -295,7 +295,7 @@ export default function BackOfficeAdsLp() {
                 href="#final-cta"
                 data-cta-position="hero"
               >
-                2週間無料で試す
+                資料とご案内を受け取る
               </a>
               <a
                 className="btn btn--secondary btn--large"
@@ -303,7 +303,7 @@ export default function BackOfficeAdsLp() {
                 data-cta-position="hero"
                 onClick={scrollToDiagnostic}
               >
-                無料で簡易診断
+                1分で簡易診断
               </a>
             </div>
           </motion.div>
@@ -498,17 +498,17 @@ export default function BackOfficeAdsLp() {
 
       <section className="section section--muted" id="trial" aria-labelledby="trial-title">
         <FadeIn className="section__inner">
-          <p className="section__label">Free Trial</p>
+          <p className="section__label">Next step</p>
           <h2 className="section__title" id="trial-title">
-            だから先に、2週間無料で動かします
+            いきなり始めなくて大丈夫です
           </h2>
           <p className="section__lead">
-            説明だけでは信じにくい。実際に手を動かし、上記のような数字が動くところまで見せます。稼働量は有料開始後とほぼ同じです。
+            まずは会社概要・進め方・料金目安をお送りします。説明だけでは信じにくい場合は、そのあとに2週間無料で動かす選択もできます。
           </p>
           <ul className="bo-trial-rules">
-            <li>稼働は10〜20時間まで（それ以上は有料）</li>
-            <li>最終日に振り返り（決裁者の同席をお願いします）</li>
-            <li>同時受付に上限あり</li>
+            <li>最初は資料とご案内だけ（無理な勧誘はありません）</li>
+            <li>合う場合のみ、2週間無料（稼働10〜20時間まで）へ</li>
+            <li>無料期間の最終日に振り返り（決裁者の同席をお願いします）</li>
           </ul>
           <div className="cta-row" style={{ marginTop: "1.5rem" }}>
             <a
@@ -516,7 +516,7 @@ export default function BackOfficeAdsLp() {
               href="#final-cta"
               data-cta-position="trial"
             >
-              無料トライアルを申し込む
+              資料とご案内を受け取る
             </a>
           </div>
         </FadeIn>
@@ -552,7 +552,10 @@ export default function BackOfficeAdsLp() {
           <p className="section__lead">
             4問・約1分。人と話さずに結果が出ます。案内が必要なら、そのあと連絡先だけ送れます。
           </p>
-          <BackOfficeDiagnostic leadSource="back_office_ads_diagnostic" />
+          <BackOfficeDiagnostic
+            leadSource="back_office_ads_diagnostic"
+            softGuide
+          />
         </FadeIn>
       </section>
 
@@ -662,22 +665,29 @@ export default function BackOfficeAdsLp() {
       >
         <FadeIn className="final-cta__inner final-cta__inner--wide">
           <h2 id="cta-title">
-            数字が動く2週間を、
+            まずは資料とご案内を、
             <br />
-            先に試してください
+            受け取ってください
           </h2>
           <p>
-            まずはフォームから。会社名とメールを送っていただければ、無料トライアルのご案内をします。
+            会社名とメールだけで結構です。会社概要・進め方・料金目安など詳細もお送りします。
           </p>
 
           <div className="bo-cta-forms">
             <div className="bo-cta-forms__block" id="inquiry">
-              <h3>無料トライアルを申し込む</h3>
-              <p>電話番号は任意です。迷っている方は、先に簡易診断だけでもどうぞ。</p>
+              <h3>資料とご案内を受け取る</h3>
+              <p>
+                電話番号は任意です。送信後すぐにサービス資料（PDF）もダウンロードできます。
+              </p>
               <ConnectBoxLeadForm
                 mode="inquiry"
                 leadSource="back_office_ads_inquiry"
                 ctaPosition="inquiry_form"
+                mailKind="広告LP・資料とご案内"
+                buttonLabel="資料とご案内を受け取る"
+                note="会社概要・進め方・料金目安もお送りします。ご入力内容はご案内以外に使いません。"
+                successBody="受付ました。サービス資料のダウンロードを開始します。追ってメールでも詳細をご案内します。"
+                alsoDownloadMaterial
               />
               <p className="bo-cta-alt">
                 <a
@@ -685,7 +695,7 @@ export default function BackOfficeAdsLp() {
                   data-cta-position="footer_secondary"
                   onClick={scrollToDiagnostic}
                 >
-                  話す前に、無料簡易診断を見る →
+                  話す前に、1分で簡易診断を見る →
                 </a>
               </p>
               <p className="bo-cta-soft">

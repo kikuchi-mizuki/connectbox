@@ -415,6 +415,14 @@
   border-top: 1px solid rgba(26, 31, 42, 0.14);
   background: transparent;
   overflow: hidden;
+  cursor: default;
+  user-select: text;
+}
+
+.bo-compare__row,
+.bo-compare__row span {
+  cursor: default;
+  text-decoration: none;
 }
 
 .bo-compare__head,
