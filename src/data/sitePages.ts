@@ -22,5 +22,4 @@ export const PUBLIC_SITE_PATHS = [
   "/connect-box",
   "/connect-box/back-office",
   "/connect-box/ryohi-one",
-  "/detective",
 ] as const;

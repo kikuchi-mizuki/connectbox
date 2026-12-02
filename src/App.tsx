@@ -1,10 +1,11 @@
+import { useEffect } from "react";
 import { BrowserRouter, Navigate, Route, Routes, useParams } from "react-router-dom";
 import ConnectBoxClarity from "./components/ConnectBoxClarity";
 import DetectiveLayout from "./components/DetectiveLayout";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import HpLayout from "./components/HpLayout";
 import LpLayout from "./components/LpLayout";
-import { DETECTIVE_PAGE_ENABLED } from "./constants";
+import { DETECTIVE_PAGE_ENABLED, DETECTIVE_SITE_URL } from "./constants";
 import CompanyPage from "./pages/CompanyPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
@@ -16,6 +17,13 @@ import LpPage from "./pages/LpPage";
 function LegacyConnectBoxServiceRedirect() {
   const { slug } = useParams();
   return <Navigate to={`/connect-box/${slug ?? ""}`} replace />;
+}
+
+function ExternalRedirect({ to }: { to: string }) {
+  useEffect(() => {
+    window.location.replace(to);
+  }, [to]);
+  return null;
 }
 
 /** BrowserRouter / StaticRouter 共通のルートツリー */
@@ -36,7 +44,10 @@ export function AppRoutes() {
             <Route path="/detective" element={<DetectivePage />} />
           </Route>
         ) : (
-          <Route path="/detective" element={<Navigate to="/" replace />} />
+          <Route
+            path="/detective"
+            element={<ExternalRedirect to={DETECTIVE_SITE_URL} />}
+          />
         )}
 
         {/* 広告専用（noindex）。通常の :slug より先に定義する */}
@@ -60,10 +71,11 @@ export function AppRoutes() {
         <Route
           path="/business/detective"
           element={
-            <Navigate
-              to={DETECTIVE_PAGE_ENABLED ? "/detective" : "/"}
-              replace
-            />
+            DETECTIVE_PAGE_ENABLED ? (
+              <Navigate to="/detective" replace />
+            ) : (
+              <ExternalRedirect to={DETECTIVE_SITE_URL} />
+            )
           }
         />
         <Route path="/lp/:slug" element={<LegacyConnectBoxServiceRedirect />} />

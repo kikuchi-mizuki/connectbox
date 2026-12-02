@@ -1,11 +1,14 @@
 export const LINE_URL = "https://lin.ee/RBa333H";
 
+/** 探偵LPの本番URL（www の /detective からはここへリダイレクト） */
+export const DETECTIVE_SITE_URL = "https://detective.t-cnct.com/";
+
 /**
- * 探偵LP（/detective）の本番公開スイッチ。
- * false のあいだは本番ルートを閉じ、sitemap / プリレンダ対象からも外す。
- * 開発サーバー（vite）では常に閲覧可。再開するときは true に戻す。
+ * 探偵LP（/detective）を www.t-cnct.com 上で配信するか。
+ * false のとき本番は DETECTIVE_SITE_URL へリダイレクトする。
+ * 開発サーバー（vite）では常にローカル閲覧可。
  */
-export const DETECTIVE_PAGE_PUBLIC = true;
+export const DETECTIVE_PAGE_PUBLIC = false;
 
 /** 開発中、または本番公開時に /detective を表示する */
 export const DETECTIVE_PAGE_ENABLED =
@@ -20,8 +23,8 @@ export const DETECTIVE_CLARITY_ID = "zbvmrpjlf9";
 /** Microsoft Clarity（/connect-box 以下。探偵LPとは別プロジェクト） */
 export const CONNECT_BOX_CLARITY_ID = "zjztvsdiy0";
 
-/** 探偵事業の相談フォーム（同一LP内アンカー） */
-export const DETECTIVE_FORM_URL = "/detective#det-contact";
+/** 探偵事業の相談フォーム（本番は独立ドメイン） */
+export const DETECTIVE_FORM_URL = `${DETECTIVE_SITE_URL}#det-contact`;
 
 /**
  * Googleフォーム送信先（迷惑メール対策・速度のため FormSubmit から移行）。
