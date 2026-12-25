@@ -29,7 +29,7 @@ export default function ConnectBoxPage() {
     description:
       "Connect Box（コネクトボックス）。人を増やす前に、業務を外に出す。企業と人のあらゆる課題を、ひとつの窓口で。バックオフィス代行から採用・戦略・制作まで、必要な分だけ支援します。",
     keywords:
-      "Connect Box,コネクトボックス,BPO,バックオフィス代行,旅費One,外部経営チーム,業務委託,T-connect",
+      "Connect Box,コネクトボックス,BPO,バックオフィス代行,外部経営チーム,業務委託,T-connect",
     path: "/connect-box",
   });
 

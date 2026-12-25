@@ -29,8 +29,6 @@ export const connectBoxCatalog: ConnectBoxCatalogItem[] = [
     n: "02",
     name: "旅費One",
     note: "旅費規定アプリにて経費削減",
-    path: "/connect-box/ryohi-one",
-    status: "coming_soon",
   },
   { n: "03", name: "人事コンサル" },
   { n: "04", name: "採用コンサル" },
@@ -66,7 +64,7 @@ export const connectBoxCases = [
       "業務効率化したい",
       "新人の定着が悪い",
     ],
-    supports: ["業務システム開発", "事務業務外注", "旅費One", "新人研修"],
+    supports: ["業務システム開発", "事務業務外注", "新人研修"],
   },
   {
     n: "03",

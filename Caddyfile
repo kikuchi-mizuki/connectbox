@@ -23,6 +23,10 @@
 	@retiredLp path_regexp (?i)^/(connect-box|connectbox|lp|services)/(web-marketing|hr|coaching|strategy|business-upgrade)/?$
 	redir @retiredLp /connect-box permanent
 
+	# 旅費One は一時非公開。再開時はこのリダイレクトを外す
+	@retiredRyohi path_regexp (?i)^/(connect-box|connectbox|lp|services)/(ryohi-one|log-track)/?$
+	redir @retiredRyohi /connect-box permanent
+
 	# 探偵LPは独立ドメインへ（旧 www パス互換）
 	@detective path /detective /detective/ /business/detective /business/detective/
 	redir @detective https://detective.t-cnct.com/ permanent

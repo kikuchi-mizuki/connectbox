@@ -11,7 +11,6 @@ export default function LpLayout() {
   const [showStickyCta, setShowStickyCta] = useState(false);
   const isAdsLp = pathname.startsWith("/connect-box/ads/");
   const isAdsBackOffice = isAdsLp && slug === "back-office";
-  const isRyohiOne = !isAdsLp && slug === "ryohi-one";
   const brandName = isAdsBackOffice
     ? "ネットショップの運営代行"
     : (service?.name ?? "案内");
@@ -119,7 +118,6 @@ export default function LpLayout() {
           ) : (
             <>
               <Link to="/">{COMPANY_NAME}（サービスサイト）</Link>
-              {isRyohiOne ? <a href="#diagnostic">かんたん診断</a> : null}
               <Link to="/company">会社情報</Link>
             </>
           )}

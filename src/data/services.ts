@@ -83,7 +83,7 @@ const logTrack: Service = {
   name: "旅費One",
   en: "Travel One",
   path: "/connect-box/ryohi-one",
-  hasLp: true,
+  hasLp: false,
   status: "coming_soon",
   tagline: "旅費管理を、ひとつに。",
   lead: "出張の移動記録・日当・報告書まで。バラバラだった旅費まわりをひとつにまとめます。現在リリース準備中です。",

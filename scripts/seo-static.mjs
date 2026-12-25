@@ -36,7 +36,7 @@ export const PUBLIC_SITE_PAGES = [
     description:
       "Connect Box（コネクトボックス）。人を増やす前に、業務を外に出す。企業と人のあらゆる課題を、ひとつの窓口で。バックオフィス代行から採用・戦略・制作まで、必要な分だけ支援します。",
     keywords:
-      "Connect Box,コネクトボックス,BPO,バックオフィス代行,旅費One,外部経営チーム,業務委託,T-connect",
+      "Connect Box,コネクトボックス,BPO,バックオフィス代行,外部経営チーム,業務委託,T-connect",
     siteName: "T-connect",
     ogImage: DEFAULT_OG_IMAGE,
     clarityProjectId: "zjztvsdiy0",
@@ -70,19 +70,7 @@ export const PUBLIC_SITE_PAGES = [
     ogImage: DEFAULT_OG_IMAGE,
     clarityProjectId: "zjztvsdiy0",
   },
-  {
-    path: "/connect-box/ryohi-one",
-    priority: 0.8,
-    changefreq: "monthly",
-    title: "旅費One｜旅費管理（リリース前）｜Connect Box",
-    description:
-      "Connect Boxの旅費One（リリース前）。旅費管理をひとつに。出張の移動をGPSで自動記録し、日当計算・出張報告書までつなげる。事前のご相談を受付中。",
-    keywords:
-      "旅費One,旅費管理,出張管理,日当,出張報告書,GPS,Connect Box,コネクトボックス,リリース前",
-    siteName: "T-connect",
-    ogImage: DEFAULT_OG_IMAGE,
-    clarityProjectId: "zjztvsdiy0",
-  },
+  // /connect-box/ryohi-one は一時非公開。Caddy + LpPage で /connect-box へ集約
   // /detective は https://detective.t-cnct.com/ へリダイレクト（Caddy + App.tsx）
 ];
 
