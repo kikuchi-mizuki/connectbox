@@ -10,10 +10,14 @@ export default function LpLayout() {
   const service = getService(slug);
   const [showStickyCta, setShowStickyCta] = useState(false);
   const isAdsLp = pathname.startsWith("/connect-box/ads/");
-  const ctaLabel =
-    isAdsLp && slug === "back-office"
-      ? "資料とご案内を受け取る"
-      : "相談方法を見る";
+  const isAdsBackOffice = isAdsLp && slug === "back-office";
+  const isRyohiOne = !isAdsLp && slug === "ryohi-one";
+  const brandName = isAdsBackOffice
+    ? "ネットショップの運営代行"
+    : (service?.name ?? "案内");
+  const ctaLabel = isAdsBackOffice
+    ? "ご案内を受け取る"
+    : "相談方法を見る";
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -60,7 +64,7 @@ export default function LpLayout() {
               <img src="/tconnect-logo.png?v=11" alt="" width={40} height={40} />
               <span>
                 <small>{COMPANY_NAME}</small>
-                <strong>{service?.name ?? "案内"}</strong>
+                <strong>{brandName}</strong>
               </span>
             </a>
           ) : (
@@ -68,7 +72,7 @@ export default function LpLayout() {
               <img src="/tconnect-logo.png?v=11" alt="" width={40} height={40} />
               <span>
                 <small>{COMPANY_NAME}</small>
-                <strong>{service?.name ?? "案内"}</strong>
+                <strong>{brandName}</strong>
               </span>
             </Link>
           )}
@@ -108,13 +112,14 @@ export default function LpLayout() {
         <div className="lp-footer__inner">
           {isAdsLp ? (
             <>
-              <a href="#final-cta">資料・ご案内</a>
+              <a href="#final-cta">ご案内</a>
               <a href="#diagnostic">簡易診断</a>
               <Link to="/company">会社情報</Link>
             </>
           ) : (
             <>
               <Link to="/">{COMPANY_NAME}（サービスサイト）</Link>
+              {isRyohiOne ? <a href="#diagnostic">かんたん診断</a> : null}
               <Link to="/company">会社情報</Link>
             </>
           )}

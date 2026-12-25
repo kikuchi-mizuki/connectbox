@@ -1,6 +1,8 @@
 import { motion, useReducedMotion } from "framer-motion";
+import type { MouseEvent } from "react";
 import ConnectBoxContactCards from "../../components/ConnectBoxContactCards";
 import FadeIn from "../../components/FadeIn";
+import RyohiOneDiagnostic from "../../components/RyohiOneDiagnostic";
 import { SITE_URL } from "../../constants";
 import { usePageMeta } from "../../hooks/usePageMeta";
 
@@ -27,7 +29,7 @@ function getRyohiOneServiceJsonLd() {
   };
 }
 
-const chips = ["リリース前", "自動で記録", "日当が見える", "報告書まで"];
+const chips = ["リリース前", "自動で記録", "日当が見える", "かんたん診断"];
 
 const beforeAfter = [
   { before: "移動を手入力", after: "GPSで自動記録" },
@@ -88,10 +90,21 @@ const faqs = [
     q: "私用の移動も記録されますか？",
     a: "移動ログは取得されます。Web画面で履歴を確認し、対象外の移動は除外できます。",
   },
+  {
+    q: "かんたん診断の数字は確定額ですか？",
+    a: "いいえ。税率・保険料率は概算で、利用料を差し引いた目安です。日当が非課税として認められること、旅費規程の整備、出張の実態・記録が前提です。最終的な判断は顧問税理士にご確認ください。",
+  },
 ];
 
 export default function LogTrackLp() {
   const reduce = useReducedMotion();
+  function scrollToDiagnostic(e: MouseEvent<HTMLAnchorElement>) {
+    e.preventDefault();
+    document.getElementById("diagnostic")?.scrollIntoView({
+      behavior: reduce ? "auto" : "smooth",
+      block: "start",
+    });
+  }
   usePageMeta({
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
@@ -151,6 +164,14 @@ export default function LogTrackLp() {
                 data-cta-position="hero"
               >
                 相談方法を見る
+              </a>
+              <a
+                className="btn btn--secondary btn--large"
+                href="#diagnostic"
+                data-cta-position="hero"
+                onClick={scrollToDiagnostic}
+              >
+                かんたん診断
               </a>
             </div>
           </motion.div>
@@ -235,6 +256,23 @@ export default function LogTrackLp() {
           <p className="lt-note">
             税務の保証ではありません。可否は顧問税理士の判断です。
           </p>
+        </FadeIn>
+      </section>
+
+      <section
+        className="lt-block lt-block--muted"
+        id="diagnostic"
+        aria-labelledby="diagnostic-title"
+      >
+        <FadeIn className="lt-wrap">
+          <p className="section__label">Diagnostic</p>
+          <h2 className="lt-section-title" id="diagnostic-title">
+            旅費日当で、年間いくら安くなる？
+          </h2>
+          <p className="lt-lead lt-lead--section">
+            質問に答えていくだけで概算が出ます。人と話さずに、利用料を引いたあとの金額を確認できます。
+          </p>
+          <RyohiOneDiagnostic />
         </FadeIn>
       </section>
 

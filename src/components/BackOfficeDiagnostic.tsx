@@ -6,7 +6,7 @@ type Choice = 0 | 1 | 2;
 type Step = "quiz" | "result";
 type FormStatus = "idle" | "submitting" | "success" | "error";
 
-type PillarId = "reply" | "remind" | "owner" | "follow";
+type PillarId = "catalog" | "reply" | "promo" | "capacity";
 
 type Question = {
   id: string;
@@ -25,23 +25,23 @@ type PillarResult = {
 const QUESTIONS: Question[] = [
   {
     id: "q1",
-    pillar: "reply",
-    text: "問い合わせやメールの一次返信は、当日中にできていますか？",
+    pillar: "catalog",
+    text: "新商品の登録やページ修正は、計画どおり進められていますか？",
   },
   {
     id: "q2",
-    pillar: "remind",
-    text: "アポイントの前日・当日リマインドは、決まった形でできていますか？",
+    pillar: "reply",
+    text: "問い合わせ・レビュー返信は、当日〜翌営業日で回せていますか？",
   },
   {
     id: "q3",
-    pillar: "owner",
-    text: "日程調整や電話の一次対応を、社長・営業以外が担えていますか？",
+    pillar: "promo",
+    text: "クーポン設定やキャンペーン準備は、注文対応に押されず進めていますか？",
   },
   {
     id: "q4",
-    pillar: "follow",
-    text: "名刺・商談履歴は、次の追客につながる形で残っていますか？",
+    pillar: "capacity",
+    text: "商品登録・返信・設定を、滞りなく回せる人員は足りていますか？",
   },
 ];
 
@@ -52,53 +52,53 @@ const CHOICES: { value: Choice; label: string }[] = [
 ];
 
 const PILLARS: Record<PillarId, PillarResult> = {
+  catalog: {
+    id: "catalog",
+    title: "出品・更新",
+    headline: "いちばん効くのは、売れる棚を止めないことです",
+    advice: [
+      "登録・修正の優先順位を週次で切り、滞留を見える化する",
+      "必須項目のチェックリストで差し戻しを減らす",
+      "2週間は完了件数で振り返り、機会損失を抑える",
+    ],
+    trialFocus: "商品登録・ページ修正（出品・更新）",
+  },
   reply: {
     id: "reply",
-    title: "商談の入口（一次対応）",
-    headline: "いちばん効くのは、問い合わせを商談に変える速度です",
+    title: "顧客対応",
+    headline: "いちばん効くのは、返信速度で評価を守ることです",
     advice: [
-      "当日中の一次返信で、他社に取られる前に日程を取る",
-      "定型文で入口を止めず、判断が要るものだけ社内へ渡す",
-      "未返信一覧を毎日見て、商談化率の母数を守る",
+      "問い合わせの一次返信を当日〜翌営業日午前に固定する",
+      "レビュー返信の型を用意し、未処理を毎日消化する",
+      "判断が要るものだけ社内へ渡し、定型は外に出す",
     ],
-    trialFocus: "問い合わせ対応（商談数の入口）",
+    trialFocus: "問い合わせ／レビュー返信（顧客対応）",
   },
-  remind: {
-    id: "remind",
-    title: "アポ実施率",
-    headline: "いちばん効くのは、決まったアポを流さないことです",
+  promo: {
+    id: "promo",
+    title: "販促設定",
+    headline: "いちばん効くのは、受注後対応で販促を止めないことです",
     advice: [
-      "前日・当日朝のリマインドを必須にし、実施率を上げる",
-      "場所・時間・参加者をテンプレで送り、ドタキャンを減らす",
-      "リスケも同じ手順で追い、週次で実施率を見る",
+      "クーポン・キャンペーン設定を定例タスクにする",
+      "受注後の定型処理と販促準備の時間を分ける",
+      "設定完了をレポートし、後回しをなくす",
     ],
-    trialFocus: "アポイント管理とリマインド（実施率）",
+    trialFocus: "クーポン・キャンペーン設定（販促）",
   },
-  owner: {
-    id: "owner",
-    title: "売れる時間",
-    headline: "いちばん効くのは、社長・営業を商談に戻すことです",
+  capacity: {
+    id: "capacity",
+    title: "人手の不足",
+    headline: "いちばん効くのは、足りない作業を外に出すことです",
     advice: [
-      "日程調整の往復を外に出し、売れる時間を取り戻す",
-      "受電の一次切り分けで、営業が電話に縛られない形にする",
-      "出る電話／出ない電話を分け、商談に使う時間を守る",
+      "登録・返信・設定など手を動かす作業を外に出す",
+      "権限と手順を先に合わせ、顔合わせ後すぐ着手する",
+      "終わった件数・返信の速さで「回っている」状態を共有する",
     ],
-    trialFocus: "受電・日程調整（売れる時間の確保）",
-  },
-  follow: {
-    id: "follow",
-    title: "決まる率（追客）",
-    headline: "いちばん効くのは、失注・休眠からの再商談です",
-    advice: [
-      "次回連絡日を必ず残し、追客からの再商談を増やす",
-      "失注理由を短く記録し、再接触リストを週1で回す",
-      "掘り起こし文面を型にして、決まる率の手前を厚くする",
-    ],
-    trialFocus: "顧客管理と追客（再商談・決まる率）",
+    trialFocus: "足りない日々の作業の代行",
   },
 };
 
-const PILLAR_ORDER: PillarId[] = ["reply", "remind", "owner", "follow"];
+const PILLAR_ORDER: PillarId[] = ["catalog", "reply", "promo", "capacity"];
 
 function trackDiagnosticComplete(primary: PillarId, leadSource: string) {
   if (typeof window === "undefined" || typeof window.gtag !== "function") return;
@@ -141,10 +141,10 @@ export default function BackOfficeDiagnostic({
     }
 
     const tally: Record<PillarId, number> = {
+      catalog: 0,
       reply: 0,
-      remind: 0,
-      owner: 0,
-      follow: 0,
+      promo: 0,
+      capacity: 0,
     };
     for (const q of QUESTIONS) {
       const c = nextAnswers[q.id];
@@ -152,7 +152,7 @@ export default function BackOfficeDiagnostic({
       tally[q.pillar] += c;
     }
 
-    let best: PillarId = "reply";
+    let best: PillarId = "catalog";
     let bestScore = -1;
     for (const id of PILLAR_ORDER) {
       if (tally[id] > bestScore) {
@@ -212,20 +212,20 @@ export default function BackOfficeDiagnostic({
           },
           body: JSON.stringify({
             _subject: softGuide
-              ? "【Connect Box】広告LP・診断後の資料ご案内"
+              ? "【Connect Box】広告LP・診断後のご案内"
               : "【Connect Box】無料簡易診断リード",
             _template: "table",
             _captcha: "false",
             種別: softGuide
-              ? "広告LP・診断後の資料ご案内"
-              : "無料簡易診断",
+              ? "広告LP・診断後のご案内（ネットショップ運営代行）"
+              : "無料簡易診断（ネットショップ運営代行）",
             優先強化ポイント: result.title,
             診断結果: result.headline,
             トライアル推奨: result.trialFocus,
-            スコア_一次対応: scores?.reply ?? "",
-            スコア_リマインド: scores?.remind ?? "",
-            スコア_時間防衛: scores?.owner ?? "",
-            スコア_追客: scores?.follow ?? "",
+            スコア_出品更新: scores?.catalog ?? "",
+            スコア_お客様対応: scores?.reply ?? "",
+            スコア_売り出し準備: scores?.promo ?? "",
+            スコア_人手不足: scores?.capacity ?? "",
             会社名: company,
             お名前: name,
             メールアドレス: email,
@@ -269,14 +269,14 @@ export default function BackOfficeDiagnostic({
         </ul>
         <p className="bo-diag__trial">
           {softGuide
-            ? `まずは「${result.trialFocus}」から整えると、アポ・再商談の数字が動きやすくなります。`
-            : `2週間無料なら、まず「${result.trialFocus}」から動かし、アポ・再商談の数字で振り返れます。`}
+            ? `まずは「${result.trialFocus}」から整えると、お店の運営が動きやすくなります。`
+            : `2週間無料なら、まず「${result.trialFocus}」から動かし、終わった件数・返信の速さで振り返れます。`}
         </p>
 
         <div className="bo-diag__lead">
           <h4>
             {softGuide
-              ? "この結果をもとに、資料とご案内をお送りします"
+              ? "この結果をもとに、ご案内をお送りします"
               : "この結果をもとに、無料トライアルのご案内を送ります"}
           </h4>
           <p>
@@ -290,7 +290,7 @@ export default function BackOfficeDiagnostic({
               <p className="cb-lead-form__done-title">受け付けました</p>
               <p className="cb-lead-form__done-body">
                 {softGuide
-                  ? "診断結果を踏まえて、資料とご案内をお送りします。"
+                  ? "診断結果を踏まえて、ご案内をお送りします。"
                   : "診断結果を踏まえて、ご案内します。お急ぎの方は上のLINE・日程調整もご利用ください。"}
               </p>
             </div>
@@ -347,7 +347,7 @@ export default function BackOfficeDiagnostic({
               </div>
               <p className="cb-lead-form__note">
                 {softGuide
-                  ? "ご連絡は、診断結果に合わせた資料・ご案内にのみ使います。"
+                  ? "ご連絡は、診断結果に合わせたご案内にのみ使います。"
                   : "ご連絡は、診断結果に合わせた無料トライアルのご案内にのみ使います。"}
               </p>
               {formStatus === "error" ? (
@@ -363,7 +363,7 @@ export default function BackOfficeDiagnostic({
                 {formStatus === "submitting"
                   ? "送信中…"
                   : softGuide
-                    ? "資料とご案内を受け取る"
+                    ? "ご案内を受け取る"
                     : "メールで無料トライアル案内を受け取る"}
               </button>
             </form>
@@ -372,7 +372,7 @@ export default function BackOfficeDiagnostic({
 
         <div className="bo-diag__actions">
           <a className="btn btn--primary" href="#final-cta">
-            {softGuide ? "資料請求・お問い合わせへ" : "無料トライアルを相談する"}
+            {softGuide ? "ご案内を受け取る" : "無料トライアルを相談する"}
           </a>
           <button
             type="button"

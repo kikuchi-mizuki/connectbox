@@ -5,6 +5,7 @@ import {
   IconCalendar,
   IconCheck,
   IconTrend,
+  IconUsers,
 } from "../../components/BackOfficeIcons";
 import ConnectBoxLeadForm from "../../components/ConnectBoxLeadForm";
 import FadeIn from "../../components/FadeIn";
@@ -18,21 +19,21 @@ import { usePageMeta } from "../../hooks/usePageMeta";
 
 const PAGE_PATH = "/connect-box/ads/back-office";
 const PAGE_TITLE =
-  "オンライン秘書・事務代行｜月8万円から・2週間無料｜Connect Box";
+  "ネットショップの運営代行｜商品登録・返信・設定｜月8万円から｜Connect Box";
 const PAGE_DESCRIPTION =
-  "オンライン秘書・事務代行を比較中の方向け。アポ・返信・追客まで対応。人材業界10年が人選し、顔合わせ後に開始。まずは資料とご案内、続くなら月8万円から。";
+  "ネットショップ（楽天・Amazonなど）の日々の作業を代行。戦略づくりはせず、商品登録・お客様への返信・設定作業を引き受けます。人選と品質管理あり。まずはご案内。";
 
-function getBackOfficeServiceJsonLd() {
+function getEcOpsServiceJsonLd() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: "オンライン秘書・事務代行（営業事務特化）",
+    name: "ネットショップの運営代行",
     alternateName: [
-      "オンライン秘書",
-      "事務代行",
-      "営業事務代行",
-      "秘書代行",
-      "バックオフィス代行",
+      "EC運営代行",
+      "楽天運営代行",
+      "EC運用代行",
+      "Amazon運営代行",
+      "ネットショップ運営代行",
     ],
     description: PAGE_DESCRIPTION,
     url: `${SITE_URL}${PAGE_PATH}`,
@@ -42,7 +43,7 @@ function getBackOfficeServiceJsonLd() {
       url: `${SITE_URL}/`,
     },
     areaServed: "JP",
-    serviceType: "オンライン秘書・事務代行",
+    serviceType: "ネットショップの運営代行",
     offers: {
       "@type": "Offer",
       price: "0",
@@ -52,141 +53,187 @@ function getBackOfficeServiceJsonLd() {
   };
 }
 
+const signals = [
+  {
+    Icon: IconCheck,
+    strong: "約束すること",
+    text: "止めない運営を責任を持って回す",
+  },
+  {
+    Icon: IconUsers,
+    strong: "役割分担",
+    text: "方針は御社、実行はConnect Box",
+  },
+  {
+    Icon: IconTrend,
+    strong: "確かめ方",
+    text: "2週間は終わった件数と返信の速さ",
+  },
+];
+
 const issues = [
   {
     n: "01",
-    title: "アポが流れる",
-    body: "前日連絡がなく、当日キャンセルになる",
-    loss: "商談の数が減る",
+    title: "商品登録が溜まる",
+    body: "新しい商品や直しが残ったまま、棚が埋まらない",
+    loss: "売れる機会が減る",
   },
   {
     n: "02",
     title: "返信が遅れる",
-    body: "翌営業日になり、その間に他社へ決まる",
-    loss: "商談の入口が消える",
+    body: "問い合わせやレビューへの返信が翌日以降になる",
+    loss: "評価とリピートが落ちる",
   },
   {
     n: "03",
-    title: "社長が電話に出ている",
-    body: "日程調整に営業時間が溶ける",
-    loss: "売れる時間が減る",
+    title: "注文対応で止まる",
+    body: "注文の処理に追われ、クーポンやページ直しが進まない",
+    loss: "売り出しの準備が後回しになる",
   },
   {
     n: "04",
-    title: "お客様を追えていない",
-    body: "名刺と履歴が散らばり、再接触できない",
-    loss: "決まる率が下がる",
+    title: "兼務で回しきれない",
+    body: "社内の手が足りず、日々の作業が積み上がる",
+    loss: "本業の時間が削られる",
   },
 ];
 
 const levers = [
   {
-    title: "商談の数を増やす",
+    title: "お店を止めない",
     items: [
-      "問い合わせの当日対応",
-      "日程調整の往復をなくす",
-      "資料・見積の作成補助",
+      "商品の登録・ページの修正",
+      "在庫・価格・クーポンの設定",
+      "注文後の決まった作業の補助",
     ],
   },
   {
-    title: "決まる率を上げる",
+    title: "お客様対応で評価を守る",
     items: [
-      "前日・当日のリマインド",
-      "商談後フォローと顧客管理",
-      "失注理由の記録と再接触",
+      "問い合わせのいちばん最初の返信",
+      "レビュー返信の型を決めて回す",
+      "未処理の仕事を減らす",
     ],
   },
 ];
 
 const resultMetrics = [
   {
-    label: "アポイント確定数",
-    before: "2件",
-    after: "5件",
-    hint: "商談の数（2週間）",
+    label: "未登録・修正待ち",
+    before: "14件",
+    after: "0件",
+    hint: "商品登録・ページ修正（2週間の例）",
   },
   {
-    label: "アポ実施率",
-    before: "50%",
-    after: "100%",
-    hint: "流れる商談を止める",
+    label: "問い合わせの初回返信",
+    before: "平均36時間",
+    after: "平均8時間",
+    hint: "返信までの時間",
   },
   {
-    label: "追客からの再商談",
-    before: "1件",
-    after: "4件",
-    hint: "決まる率の手前（2週間）",
+    label: "未返信のレビュー",
+    before: "11件",
+    after: "0件",
+    hint: "評価を守る返信",
   },
   {
-    label: "社長が売れる時間",
-    before: "ほぼ取れない",
-    after: "週あたり+6時間",
-    hint: "商談に戻す",
+    label: "クーポン設定",
+    before: "0件",
+    after: "3件完了",
+    hint: "売り出し準備の後回し解消",
   },
 ];
 
 const compareRows = [
   {
-    other: "時間の切り売り・何でも屋",
-    ours: "売上につながる事務（アポ・返信・追客）に特化",
+    other: "売り方の戦略まで全部任せる会社",
+    ours: "方針は御社。日々の運営作業を責任を持って回す",
+  },
+  {
+    other: "安さ勝負のフリーランス／何でも屋",
+    ours: "人選と、経験のある品質管理で守る",
   },
   {
     other: "誰が来るか分からないまま開始",
     ours: "担当者と顔合わせしてから開始",
   },
   {
-    other: "マニュアルは汎用テンプレ",
-    ours: "最初の業務特定は代表が入る",
+    other: "フォロワーなど大きな成果の約束だけ",
+    ours: "2週間で終わった件数と返信の速さを見せる",
   },
-  {
-    other: "安さで選ばれる設計",
-    ours: "細やかさ（状況把握・先回り・継続）で選ぶ",
-  },
+];
+
+const fitYes = [
+  "売り方の方針はあるが、登録・返信・設定の手が足りない",
+  "ネットショップの日々の作業を、社内だけで抱えきれない",
+  "安さより、人選と品質管理が欲しい",
+];
+
+const fitNo = [
+  "売上目標から戦略・デザインまで全部任せたい",
+  "フォロワー増やSNSの投稿づくりだけが目的",
+  "とにかくいちばん安い外注で人を揃えたい",
 ];
 
 const trustPoints = [
   {
-    title: "細やかさが差別化です",
-    body: "相手の状況を把握して連絡を書ける。言われる前に次に気づく。決めた手順を続けられる。安さでは選んでいません。",
+    title: "方針は御社、作業はConnect Box",
+    body: "企画や方針は御社が決めます。商品登録・返信・設定など、日々の運営作業を責任を持って回します。",
   },
   {
-    title: "人材業界10年の代表が立ち上げ",
-    body: "経験はあるのに市場に出てこない方に届く母集団から、業務の近さで人選します。",
+    title: "マーケ経験のある担当が品質を見る",
+    body: "現場の作業を、マーケティング経験のある品質管理の担当が全件で確認します。",
+  },
+  {
+    title: "人材業界の経験がある代表が人選",
+    body: "経験はあるのに市場に出てこない方に届く母集団から、仕事の近さで人選します。",
   },
   {
     title: "担当者と顔合わせしてから開始",
     body: "実際に対応する人と先に会えます。交代する場合も、後任の手配と引き継ぎは弊社で行います。",
   },
-  {
-    title: "最初の「見つける」は代表が入る",
-    body: "どこで落ちているかを特定するところから、代表が必ず入ります。型にしてから実務へ渡します。",
-  },
 ];
 
 const salesTasks = [
-  "問い合わせ対応",
-  "受電対応",
-  "テレアポ",
-  "アポイント・リマインド",
-  "顧客管理",
-  "追客・掘り起こし",
+  "商品の登録・ページの修正",
+  "在庫・価格の更新",
+  "クーポン・キャンペーンの設定",
+  "問い合わせの初回対応",
+  "レビューへの返信",
+  "注文後の決まった作業",
 ];
 
 const steps = [
-  { title: "相談", body: "落ちている点を伺います" },
-  { title: "確認", body: "どこから外すかを決めます" },
-  { title: "無料2週間", body: "動かして数字を見ます" },
+  { title: "相談", body: "止まっている作業と、見る数字を伺います" },
+  { title: "顔合わせ", body: "担当者と手順・権限を合わせます" },
+  { title: "無料2週間", body: "動かして、終わった件数と返信の速さを見ます" },
   { title: "振り返り", body: "続けるかその場で判断" },
 ];
 
 const faqs = [
   {
+    q: "ひとことで言うと、何のサービスですか？",
+    a: "ネットショップ（楽天・Amazonなど）の日々の作業を、代わりにやるサービスです。商品登録、お客様への返信、クーポンなどの設定を引き受けます。売り方の戦略づくりはしません。",
+  },
+  {
+    q: "よくある運営代行と何が違いますか？",
+    a: "売り方の戦略まで全部引き受ける会社ではありません。方針は御社、作業はConnect Box。安さ勝負ではなく、人選と品質管理が軸です。",
+  },
+  {
+    q: "戦略や企画も作ってもらえますか？",
+    a: "基本はしません。方針・企画は御社、手を動かす作業はConnect Boxです。どこまでを作業に含めるかは、開始前に範囲を決めます。",
+  },
+  {
     q: "なぜ無料でできるのですか？",
-    a: "説明だけでは価値が伝わらないからです。2週間・稼働10〜20時間まで、有料開始後と同じ密度で動かします。合うかどうかを数字で判断していただくための期間です。",
+    a: "説明だけでは価値が伝わらないからです。2週間・稼働10〜20時間まで、有料開始後と同じ密度で動かします。合うかどうかを、終わった件数や返信の速さで判断していただくための期間です。",
   },
   {
     q: "誰が担当しますか？",
-    a: "実務は経験のある担当者が行います。開始前に顔合わせをし、最初の業務特定（見つける）は代表が入ります。交代時の引き継ぎも弊社が行います。",
+    a: "作業は経験のある担当者、品質の確認はマーケ経験のある担当が入ります。人選は人材業界の経験がある代表が関与し、開始前に顔合わせします。",
+  },
+  {
+    q: "楽天やAmazonなどの経験はありますか？",
+    a: "案件ごとに、仕事の近さで人選します。使う画面・権限・手順は開始前に合わせ、顔合わせ後に着手します。",
   },
   {
     q: "情報の扱い（秘密保持）は？",
@@ -198,15 +245,11 @@ const faqs = [
   },
   {
     q: "掲載の数字は実績保証ですか？",
-    a: "いいえ。問い合わせ対応などを任せた場合のレポート例です。御社の業務量・業界により変わります。",
+    a: "いいえ。開始後のレポートのイメージです。お店の規模や作業量により変わります。先に見る数字を決めてから動かします。",
   },
   {
     q: "料金の目安は？",
-    a: "続ける場合は月額8万円〜（税別／月20時間相当・時間単価4,000円換算）。業務範囲の定額です。最低契約期間はありません。",
-  },
-  {
-    q: "他のオンライン秘書・事務代行と何が違いますか？",
-    a: "安さ勝負ではなく、人選・顔合わせ・代表による業務設計・売上につながる事務への特化です。比較検討中の方ほど、2週間無料で中身を見て判断してください。",
+    a: "続ける場合は月額8万円〜（税別／月20時間相当・時間単価4,000円換算）。全部おまかせの運営会社ではなく、作業時間の枠です。何に何時間使うかは見積で明示します。最低契約期間はありません。",
   },
   {
     q: "いきなり話すのは不安です",
@@ -222,7 +265,7 @@ export default function BackOfficeAdsLp() {
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     keywords:
-      "オンライン秘書,オンライン秘書 費用,事務代行,バックオフィス代行,営業事務 代行,秘書 業務委託,無料トライアル,Connect Box",
+      "ネットショップ運営代行,EC運営代行,楽天運営代行,Amazon運営代行,商品登録 代行,無料トライアル,Connect Box",
     path: PAGE_PATH,
     noindex: true,
     ogTitle: PAGE_TITLE,
@@ -242,7 +285,7 @@ export default function BackOfficeAdsLp() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(getBackOfficeServiceJsonLd()),
+          __html: JSON.stringify(getEcOpsServiceJsonLd()),
         }}
       />
 
@@ -254,7 +297,7 @@ export default function BackOfficeAdsLp() {
         <div className="bo-hero__bg" aria-hidden="true">
           <img
             className="bo-hero__photo"
-            src="/connect-box/lp/desk-ops.jpg"
+            src="/connect-box/lp/ec-hero-ops.jpg"
             alt=""
             width={1600}
             height={900}
@@ -269,25 +312,25 @@ export default function BackOfficeAdsLp() {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="bo-hero__brand">Connect Box.</p>
-            <p className="bo-hero__eyebrow">オンライン秘書・事務代行</p>
+            <p className="bo-hero__eyebrow">ネットショップの運営代行</p>
             <h1 className="bo-hero__title">
-              オンライン秘書を、
+              ネットショップの日々の作業を、
               <br />
               <span className="bo-hero__price">月8万円から。</span>
             </h1>
             <p className="bo-hero__hook">
-              商談が減るのは、営業力が落ちたからではない。
+              売上の土台になる運営作業を、止めずに回します。
             </p>
             <p className="bo-hero__lead">
-              アポ・返信・追客が止まると、売れる時間が消えます。人材業界10年が人選し、顔合わせしてから開始。
+              楽天やAmazonなどのお店で、商品登録・お客様への返信・設定作業を代わりに進めます。経験のある担当が品質を見守り、人材業界の経験がある代表が人選します。
               <br />
-              <strong>まずは資料とご案内だけ。</strong>
+              <strong>まずはご案内だけ。</strong>
               合うかどうかは、そのあとで判断できます。
             </p>
             <ul className="bo-hero__points">
+              <li>方針は御社のまま</li>
               <li>担当者と顔合わせ</li>
-              <li>代表が業務設計</li>
-              <li>売上につながる事務に特化</li>
+              <li>2週間は終わった件数で確認</li>
             </ul>
             <div className="cta-row bo-hero__cta">
               <a
@@ -295,7 +338,7 @@ export default function BackOfficeAdsLp() {
                 href="#final-cta"
                 data-cta-position="hero"
               >
-                資料とご案内を受け取る
+                ご案内を受け取る
               </a>
               <a
                 className="btn btn--secondary btn--large"
@@ -310,12 +353,26 @@ export default function BackOfficeAdsLp() {
         </div>
       </section>
 
+      <section className="bo-signals" aria-label="このページで伝えたいこと">
+        <div className="bo-signals__inner">
+          {signals.map(({ Icon, strong, text }) => (
+            <p key={strong}>
+              <Icon className="bo-signals__icon" />
+              <span className="bo-signals__text">
+                <strong>{strong}</strong>
+                <span>{text}</span>
+              </span>
+            </p>
+          ))}
+        </div>
+      </section>
+
       <section className="section bo-empathy" aria-labelledby="empathy-title">
         <FadeIn className="section__inner bo-empathy__grid">
           <figure className="bo-empathy__visual">
             <img
-              src="/connect-box/lp/bo-pain-desk.jpg"
-              alt="電話と予定に追われる経営者の机"
+              src="/connect-box/lp/ec-pain-backlog.jpg"
+              alt="注文対応と未処理の仕事に追われる担当者"
               width={1600}
               height={900}
               loading="eager"
@@ -324,32 +381,62 @@ export default function BackOfficeAdsLp() {
           <div>
             <p className="section__label">Reality</p>
             <h2 className="section__title" id="empathy-title">
-              採用するほどではない。
+              手が足りない。
               <br />
-              でも、自分がやるしかない。
+              でも、お店は止められない。
             </h2>
             <p className="section__lead">
-              問い合わせの一次返信、日程調整、前日リマインド、名刺の追客。どれも小さく見える。でも止まると、商談の入口から消えていきます。
+              商品登録、レビュー返信、クーポン設定、注文後の決まった作業。どれも小さく見える。でも止まると、棚と評価から削られていきます。
             </p>
             <p className="bo-empathy__quote">
-              「安い秘書代行」ではなく、売上の手前を止めない人手が必要です。
+              欲しいのは「安い外注」ではなく、日々の作業を任せられる相手です。
             </p>
           </div>
         </FadeIn>
       </section>
 
-      <section className="section section--muted" aria-labelledby="compare-title">
+      <section className="section section--muted" aria-labelledby="fit-title">
+        <FadeIn className="section__inner">
+          <p className="section__label">Fit</p>
+          <h2 className="section__title" id="fit-title">
+            向いている会社／向いていない会社
+          </h2>
+          <p className="section__lead">
+            ひとことで言うと「ネットショップ運営の実行パートナー」です。全部おまかせの会社を探している方には合いません。
+          </p>
+          <div className="bo-fit">
+            <div className="bo-fit__card bo-fit__card--yes">
+              <h3>向いている</h3>
+              <ul>
+                {fitYes.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="bo-fit__card bo-fit__card--no">
+              <h3>向いていない</h3>
+              <ul>
+                {fitNo.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </FadeIn>
+      </section>
+
+      <section className="section" aria-labelledby="compare-title">
         <FadeIn className="section__inner">
           <p className="section__label">Difference</p>
           <h2 className="section__title" id="compare-title">
-            比較検討で負けないために、先に違いを出します
+            よくある運営代行との違い
           </h2>
           <p className="section__lead">
-            安いオンライン秘書・事務代行との違いです。月8万円は安さ勝負の金額ではありません。
+            月8万円は安さ勝負の金額ではありません。日々の運営を止めない体制にお金をかける設計です。
           </p>
           <div className="bo-compare" role="table" aria-label="他社との違い">
             <div className="bo-compare__head" role="row">
-              <span role="columnheader">よくあるオンライン秘書</span>
+              <span role="columnheader">よくある運営代行</span>
               <span role="columnheader">Connect Box</span>
             </div>
             {compareRows.map((row) => (
@@ -362,14 +449,14 @@ export default function BackOfficeAdsLp() {
         </FadeIn>
       </section>
 
-      <section className="section" aria-labelledby="issue-title">
+      <section className="section section--muted" aria-labelledby="issue-title">
         <FadeIn className="section__inner">
           <p className="section__label">Issue</p>
           <h2 className="section__title" id="issue-title">
-            売上が落ちる前に、事務が落ちている
+            売上が落ちる前に、作業が止まっている
           </h2>
           <p className="section__lead">
-            どれも「誰かがやればいい」仕事。でも1人分ではない。だから採用に踏み切れず、商談だけが減っていく。
+            どれも「誰かがやればいい」仕事。でも社内の手が足りないと、ネットショップの運営から先に止まります。
           </p>
           <ul className="bo-issue-list">
             {issues.map((item) => (
@@ -395,40 +482,40 @@ export default function BackOfficeAdsLp() {
             <div>
               <p className="section__label">Why it pays</p>
               <h2 className="section__title" id="mechanism-title">
-                なぜ、売上が動くのか
+                なぜ、売上が守れるのか
               </h2>
               <p className="section__lead">
-                商談の中身には触れません。判断は社内に残したまま、数と率だけを押し上げます。
+                売り方の判断は御社に残したまま、出品とお客様対応だけを止めません。
               </p>
             </div>
             <figure className="bo-story-split__visual">
               <img
-                src="/connect-box/lp/bo-sales-flow.jpg"
-                alt="アポと追客が整い、商談に集中できるイメージ"
+                src="/connect-box/lp/ec-hero-ops.jpg"
+                alt="商品管理画面で登録・更新を進める作業のイメージ"
                 width={1600}
                 height={900}
                 loading="lazy"
               />
             </figure>
           </div>
-          <div className="bo-formula" aria-label="受注は商談の数かける決まる率">
+          <div className="bo-formula" aria-label="売上は出品更新とお客様対応の掛け算">
             <div className="bo-formula__box">
               <IconTrend className="bo-formula__icon" />
-              <span className="bo-formula__label">受注</span>
+              <span className="bo-formula__label">売上を守る</span>
             </div>
             <span className="bo-formula__op" aria-hidden="true">
               =
             </span>
             <div className="bo-formula__box">
               <IconCalendar className="bo-formula__icon" />
-              <span className="bo-formula__label">商談の数</span>
+              <span className="bo-formula__label">出品・更新</span>
             </div>
             <span className="bo-formula__op" aria-hidden="true">
               ×
             </span>
             <div className="bo-formula__box">
               <IconCheck className="bo-formula__icon" />
-              <span className="bo-formula__label">決まる率</span>
+              <span className="bo-formula__label">お客様対応</span>
             </div>
           </div>
           <div className="bo-levers">
@@ -450,16 +537,16 @@ export default function BackOfficeAdsLp() {
         <FadeIn className="section__inner">
           <p className="section__label">Result</p>
           <h2 className="section__title" id="result-title">
-            2週間後に見るのは、稼げる数字です
+            2週間後に見るのは、この数字です
           </h2>
           <p className="section__lead">
-            お渡しする振り返りレポートのイメージです。返信スピードではなく、商談につながる指標で見ます。
+            フォロワーではありません。残っていた仕事が減ったか、返信は速くなったかで判断します。
           </p>
           <div className="bo-result-split">
             <figure className="bo-photo bo-photo--flush">
               <img
-                src="/connect-box/lp/report-photo.jpg"
-                alt="アポと追客の数字を確認するレポート資料"
+                src="/connect-box/lp/ec-report-desk.jpg"
+                alt="終わった件数と返信の速さを確認する資料のイメージ"
                 width={1600}
                 height={900}
                 loading="lazy"
@@ -473,7 +560,7 @@ export default function BackOfficeAdsLp() {
                   <i />
                 </span>
                 <p className="bo-report__title">2週間レポート（例）</p>
-                <p className="bo-report__meta">Connect Box. ／ 営業事務</p>
+                <p className="bo-report__meta">Connect Box. ／ ネットショップ運営</p>
               </div>
               <ul className="bo-metrics">
                 {resultMetrics.map((m) => (
@@ -491,7 +578,7 @@ export default function BackOfficeAdsLp() {
             </div>
           </div>
           <p className="bo-note bo-note--emphasis">
-            ※ 数字は例です。開始後も同じ形式で毎月共有します。
+            ※ 数字はイメージです。開始前に見る数字と目標を決め、同じ形式で共有します。保証ではありません。
           </p>
         </FadeIn>
       </section>
@@ -506,9 +593,9 @@ export default function BackOfficeAdsLp() {
             まずは会社概要・進め方・料金目安をお送りします。説明だけでは信じにくい場合は、そのあとに2週間無料で動かす選択もできます。
           </p>
           <ul className="bo-trial-rules">
-            <li>最初は資料とご案内だけ（無理な勧誘はありません）</li>
+            <li>最初はご案内だけ（無理な勧誘はありません）</li>
             <li>合う場合のみ、2週間無料（稼働10〜20時間まで）へ</li>
-            <li>無料期間の最終日に振り返り（決裁者の同席をお願いします）</li>
+            <li>見る数字を先に決め、最終日に振り返り（決裁者の同席をお願いします）</li>
           </ul>
           <div className="cta-row" style={{ marginTop: "1.5rem" }}>
             <a
@@ -516,7 +603,7 @@ export default function BackOfficeAdsLp() {
               href="#final-cta"
               data-cta-position="trial"
             >
-              資料とご案内を受け取る
+              ご案内を受け取る
             </a>
           </div>
         </FadeIn>
@@ -526,10 +613,10 @@ export default function BackOfficeAdsLp() {
         <FadeIn className="section__inner">
           <p className="section__label">Scope</p>
           <h2 className="section__title" id="offer-title">
-            まず任せるのは、売上をつくる事務
+            代わりにやる作業
           </h2>
           <p className="section__lead">
-            経理や集客も相談できますが、主戦場はこちらです。
+            この範囲が中心です。売り方の戦略づくりや、SNSの投稿づくりの丸投げではありません。
           </p>
           <div className="service-grid">
             {salesTasks.map((item) => (
@@ -591,13 +678,13 @@ export default function BackOfficeAdsLp() {
                 誰がやり、どう守るか
               </h2>
               <p className="section__lead">
-                月8万円は安さ勝負の金額ではありません。無料トライアルも「誰が来るのか」が分からないと不安です。人と体制を先に公開します。
+                月8万円は安さ勝負の金額ではありません。「誰が来るのか」が分からないまま始めさせません。
               </p>
             </div>
             <figure className="bo-story-split__visual">
               <img
-                src="/connect-box/lp/bo-meet-face.jpg"
-                alt="開始前に担当者と顔合わせするイメージ"
+                src="/connect-box/lp/ec-meet-kickoff.jpg"
+                alt="開始前に担当者と顔合わせ・手順確認するイメージ"
                 width={1600}
                 height={900}
                 loading="lazy"
@@ -621,6 +708,9 @@ export default function BackOfficeAdsLp() {
           <h2 className="section__title" id="price-title">
             料金
           </h2>
+          <p className="section__lead">
+            全部おまかせの運営費ではなく、作業時間の枠です。何に何時間使うかを見積で明示します。
+          </p>
           <div className="bo-price">
             <div className="bo-price__card bo-price__card--focus">
               <p className="bo-price__label">まずは</p>
@@ -665,29 +755,29 @@ export default function BackOfficeAdsLp() {
       >
         <FadeIn className="final-cta__inner final-cta__inner--wide">
           <h2 id="cta-title">
-            まずは資料とご案内を、
+            まずはご案内を、
             <br />
             受け取ってください
           </h2>
           <p>
-            会社名とメールだけで結構です。会社概要・進め方・料金目安など詳細もお送りします。
+            会社名とメールだけで結構です。会社概要・進め方・料金目安・作業の範囲の目安もお送りします。
           </p>
+          <p className="bo-note">営業電話はしません。まずは内容で比較してください。</p>
 
           <div className="bo-cta-forms">
             <div className="bo-cta-forms__block" id="inquiry">
-              <h3>資料とご案内を受け取る</h3>
+              <h3>ご案内を受け取る</h3>
               <p>
-                電話番号は任意です。送信後すぐにサービス資料（PDF）もダウンロードできます。
+                電話番号は任意です。送信後、メールでご案内します。
               </p>
               <ConnectBoxLeadForm
                 mode="inquiry"
                 leadSource="back_office_ads_inquiry"
                 ctaPosition="inquiry_form"
-                mailKind="広告LP・資料とご案内"
-                buttonLabel="資料とご案内を受け取る"
+                mailKind="広告LP・ネットショップ運営代行・ご案内"
+                buttonLabel="ご案内を受け取る"
                 note="会社概要・進め方・料金目安もお送りします。ご入力内容はご案内以外に使いません。"
-                successBody="受付ました。サービス資料のダウンロードを開始します。追ってメールでも詳細をご案内します。"
-                alsoDownloadMaterial
+                successBody="受付ました。追ってメールでも詳細をご案内します。"
               />
               <p className="bo-cta-alt">
                 <a
